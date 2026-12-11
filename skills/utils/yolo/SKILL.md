@@ -12,7 +12,7 @@ Commit everything and push to origin. No confirmation. No PR. Just ship it.
 1. **Check status** — `git status` + `git diff --stat` to see what changed
 2. **Stage all** — `git add -A`
 3. **Read the diff** — `git diff --cached` to understand what's being committed
-4. **Write commit message** — concise, imperative mood, max 72 chars subject line. Describe *what* changed; add a body line only if the *why* isn't obvious. Always append the co-author line.
+4. **Write commit message** — concise, imperative mood, max 72 chars subject line. Describe *what* changed; add a body line only if the *why* isn't obvious. Always append the co-author line, using the attribution the harness provides for the current model (don't hard-code a model name).
 5. **Commit** — use a heredoc to avoid quoting issues:
    ```bash
    git commit -m "$(cat <<'EOF'
@@ -20,7 +20,7 @@ Commit everything and push to origin. No confirmation. No PR. Just ship it.
 
    Optional body if needed.
 
-   Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+   Co-Authored-By: Claude <current model name> <noreply@anthropic.com>
    EOF
    )"
    ```

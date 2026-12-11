@@ -122,9 +122,9 @@ For each task file with `status: pending`, dispatch a subagent:
 **Dispatch tuning by complexity:**
 | complexity | model | effort (where the harness exposes it) |
 |-----------|-------|----------------------------------------|
-| low | claude-haiku-4-5-20251001 | low |
-| medium | claude-sonnet-5 | medium |
-| high | claude-opus-5 | xhigh |
+| low | `haiku` | low |
+| medium | `sonnet` | medium |
+| high | `opus` | xhigh |
 
 **Reach for effort before reaching for a smaller model.** Low and medium effort hold quality at a fraction of the tokens and latency, so effort is the primary cost lever; a model downgrade trades away capability instead of just thinking tokens. Where the dispatch mechanism has no per-agent effort parameter (Claude Code's `Agent` tool exposes `model` but not `effort`; `Workflow`'s `agent()` exposes both), fall back to the model column alone and leave effort at the session default.
 
@@ -169,8 +169,8 @@ The executor never accepts a returned DONE on its own. It dispatches an **indepe
    **Reviewer dispatch — scale down from the implementer.** Review is mostly judgment over a bounded diff, and review accuracy holds up well at lower effort, so a cheap fast pass per task is the right shape:
    | diff | model | effort |
    |------|-------|--------|
-   | small, mechanical | claude-haiku-4-5-20251001 | low |
-   | multi-file or subtle logic | claude-sonnet-5 | medium |
+   | small, mechanical | `haiku` | low |
+   | multi-file or subtle logic | `sonnet` | medium |
 
    Don't default the reviewer to the implementer's model — that silently doubles cost for no gain. The thorough pass happens later, at the phase's exit-criteria gate (Step 5).
 
